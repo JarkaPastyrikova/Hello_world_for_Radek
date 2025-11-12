@@ -1,0 +1,51 @@
+
+:root{
+  --accent1: #ff7a59;
+  --accent2: #ffde59;
+  --shadow: rgba(0,0,0,0.12);
+}
+
+p {
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-weight: 800;
+  font-size: clamp(2.4rem, 6vw, 5rem); 
+  line-height: 1.02;
+  margin: 0.5rem 0;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+ 
+  text-shadow: 0.05em 0.05em 0.15em var(--shadow);
+  display: inline-block; /* pro lepší animaci transform */
+  transform-origin: center bottom;
+  will-change: transform;
+  
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,0.12));
+  
+  transition: transform 250ms cubic-bezier(.2,.9,.3,1), filter 200ms;
+}
+
+
+@keyframes gentle-bounce {
+  0%   { transform: translateY(0) scale(1); }
+  30%  { transform: translateY(-8px) scale(1.02); }
+  60%  { transform: translateY(0) scale(1); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+
+h1 {
+  animation: gentle-bounce 3.5s ease-in-out infinite;
+}
+
+
+h1:hover {
+  transform: translateY(-6px) scale(1.03);
+  filter: drop-shadow(0 14px 28px rgba(0,0,0,0.18));
+}
+
+

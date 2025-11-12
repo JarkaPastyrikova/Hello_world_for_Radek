@@ -1,0 +1,1 @@
+document.body.innerHTML +=  "<p>Ahoj Radku, <br> vítej na mé krásné prázdné stránce! </p>"
